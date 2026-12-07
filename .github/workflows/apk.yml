@@ -43,4 +43,4 @@ jobs:
         run: |
           gh release create "v0.1.${{ github.run_number }}" Trazo.apk \
             --title "Trazo 0.1.${{ github.run_number }}" \
-            --notes "Descarga Trazo.apk desde la tablet y ábrelo para instalar."
+            --notes "**Para instalar:** descarga \`Trazo.apk\` desde la tablet y ábrelo. Se instala encima de la versión anterior sin perder lo que escribiste. Cambios: ver [CHANGELOG](https://github.com/Djeldes75/Trazo/blob/main/CHANGELOG.md)."
