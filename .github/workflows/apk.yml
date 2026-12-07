@@ -41,6 +41,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v0.1.${{ github.run_number }}" Trazo.apk \
-            --title "Trazo 0.1.${{ github.run_number }}" \
+          # el nombre sale de versionName en app/build.gradle.kts (+ número de compilación)
+          V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          gh release create "v$V-build${{ github.run_number }}" Trazo.apk \
+            --title "Trazo $V (compilación ${{ github.run_number }})" \
             --notes "**Para instalar:** descarga \`Trazo.apk\` desde la tablet y ábrelo. Se instala encima de la versión anterior sin perder lo que escribiste. Cambios: ver [CHANGELOG](https://github.com/Djeldes75/Trazo/blob/main/CHANGELOG.md)."
