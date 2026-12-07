@@ -110,9 +110,9 @@
     </HorizontalScrollView>
 
     <!-- El texto convertido: se puede corregir con el teclado -->
-    <EditText
+    <io.github.djeldes75.trazo.LinedEditText
         android:id="@+id/textOut"
-        style="@style/Trazo.Card"
+        style="@style/Trazo.Paper"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="12dp"
@@ -121,14 +121,18 @@
         android:hint="@string/text_hint"
         android:importantForAutofill="no"
         android:inputType="textMultiLine|textCapSentences"
-        android:padding="20dp"
-        android:textColor="@color/ink"
+        android:lineSpacingMultiplier="1.25"
+        android:paddingStart="58dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="18dp"
+        android:textColor="@color/pen_ink"
         android:textColorHint="@color/soft"
         android:textSize="22sp" />
 
     <!-- Recuadro para escribir -->
     <FrameLayout
-        style="@style/Trazo.Card"
+        style="@style/Trazo.Paper"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="12dp"

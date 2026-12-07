@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.TypedValue
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.EditText
@@ -20,6 +21,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatSpinner
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -42,17 +44,37 @@ class MainActivity : AppCompatActivity() {
         "Lietuvių" to "lt",
     )
 
-    // Fuentes que ya trae Android (no hay que descargar nada)
+    /**
+     * Una fuente de la lista. [res] es un archivo de la carpeta res/font
+     * (vienen dentro de la app); si es null, se usa [family] del sistema.
+     */
+    private class FontChoice(val key: String, val label: String, val res: Int? = null, val family: String? = null)
+
+    // Las fuentes más usadas para apuntes. Las famosas (Arial, Calibri, Times…) son de pago,
+    // así que se usan sus gemelas libres, que se ven casi igual y tienen el mismo ancho.
     private val builtInFonts = listOf(
-        "Normal" to Typeface.create("sans-serif", Typeface.NORMAL),
-        "Fina" to Typeface.create("sans-serif-light", Typeface.NORMAL),
-        "Estrecha" to Typeface.create("sans-serif-condensed", Typeface.NORMAL),
-        "Libro (serif)" to Typeface.create("serif", Typeface.NORMAL),
-        "Máquina de escribir" to Typeface.create("monospace", Typeface.NORMAL),
-        "Informal" to Typeface.create("casual", Typeface.NORMAL),
-        "Cursiva" to Typeface.create("cursive", Typeface.NORMAL),
-        "Versalitas" to Typeface.create("sans-serif-smallcaps", Typeface.NORMAL),
+        // para leer
+        FontChoice("roboto", "Roboto · la de Android", family = "sans-serif"),
+        FontChoice("arial", "Liberation Sans · como Arial", R.font.liberation_sans),
+        FontChoice("calibri", "Carlito · como Calibri", R.font.carlito),
+        FontChoice("verdana", "DejaVu Sans · como Verdana", R.font.dejavu_sans),
+        FontChoice("times", "Liberation Serif · como Times New Roman", R.font.liberation_serif),
+        FontChoice("georgia", "Gelasio · como Georgia", R.font.gelasio),
+        FontChoice("garamond", "EB Garamond", R.font.eb_garamond),
+        FontChoice("comic", "Comic Relief · como Comic Sans", R.font.comic_relief),
+        FontChoice("mono", "Máquina de escribir", family = "monospace"),
+        // letra a mano
+        FontChoice("patrick", "Patrick Hand · a mano", R.font.patrick_hand),
+        FontChoice("caveat", "Caveat · a mano", R.font.caveat),
+        FontChoice("kalam", "Kalam · a mano", R.font.kalam),
+        FontChoice("indie", "Indie Flower · a mano", R.font.indie_flower),
+        FontChoice("shadows", "Shadows Into Light · a mano", R.font.shadows_into_light),
+        FontChoice("architects", "Architects Daughter · a mano", R.font.architects_daughter),
+        // decorativas (para títulos)
+        FontChoice("corsiva", "Chorus · como Monotype Corsiva", R.font.tex_gyre_chorus),
+        FontChoice("anton", "Anton · títulos", R.font.anton),
     )
+    private val typefaceCache = mutableMapOf<String, Typeface>()
 
     private lateinit var inkView: InkView
     private lateinit var textOut: EditText
@@ -200,31 +222,49 @@ class MainActivity : AppCompatActivity() {
 
     // ---------------- Fuentes ----------------
 
-    private fun fontNames(): List<String> =
-        builtInFonts.map { it.first } + (if (customFont != null) listOf(getString(R.string.my_font)) else emptyList())
+    private val customKey = "custom"
+
+    /** La lista completa: las incluidas y, si cargaste una, la tuya al final. */
+    private fun fontChoices(): List<FontChoice> =
+        builtInFonts + (if (customFont != null) listOf(FontChoice(customKey, getString(R.string.my_font))) else emptyList())
+
+    private fun typefaceOf(f: FontChoice): Typeface {
+        if (f.key == customKey) return customFont ?: Typeface.DEFAULT
+        return typefaceCache.getOrPut(f.key) {
+            val loaded = try { f.res?.let { ResourcesCompat.getFont(this, it) } } catch (e: Exception) { null }
+            loaded ?: Typeface.create(f.family ?: "sans-serif", Typeface.NORMAL)
+        }
+    }
 
     private fun setupFonts() {
         if (customFontFile.exists()) customFont = try { Typeface.createFromFile(customFontFile) } catch (e: Exception) { null }
-        refreshFontSpinner(prefs.getInt("font", 0))
+        refreshFontSpinner(prefs.getString("fontKey", "patrick") ?: "patrick")
         fontSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
-                prefs.edit().putInt("font", pos).apply()
-                applyFont(pos)
+                val f = fontChoices()[pos]
+                prefs.edit().putString("fontKey", f.key).apply()
+                textOut.typeface = typefaceOf(f)
             }
             override fun onNothingSelected(p: AdapterView<*>?) {}
         }
     }
 
-    private fun refreshFontSpinner(select: Int) {
-        val names = fontNames()
-        fontSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, names)
-        val pos = select.coerceIn(0, names.size - 1)
+    private fun refreshFontSpinner(selectKey: String) {
+        val list = fontChoices()
+        // cada nombre se muestra escrito con su propia fuente, para ver cómo se ve antes de elegir
+        fontSpinner.adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, list.map { it.label }) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View =
+                styled(super.getView(position, convertView, parent), list[position])
+            override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View =
+                styled(super.getDropDownView(position, convertView, parent), list[position])
+            private fun styled(v: View, f: FontChoice): View {
+                (v as? TextView)?.apply { typeface = typefaceOf(f); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f) }
+                return v
+            }
+        }
+        val pos = list.indexOfFirst { it.key == selectKey }.coerceAtLeast(0)
         fontSpinner.setSelection(pos)
-        applyFont(pos)
-    }
-
-    private fun applyFont(pos: Int) {
-        textOut.typeface = if (pos < builtInFonts.size) builtInFonts[pos].second else (customFont ?: Typeface.DEFAULT)
+        textOut.typeface = typefaceOf(list[pos])
     }
 
     // Elegir un archivo .ttf u .otf del teléfono o la tablet
@@ -236,7 +276,7 @@ class MainActivity : AppCompatActivity() {
             val tf = Typeface.createFromFile(tmp)           // si no es una fuente, aquí falla
             tmp.copyTo(customFontFile, overwrite = true); tmp.delete()
             customFont = tf
-            refreshFontSpinner(builtInFonts.size)            // elige "Mi fuente"
+            refreshFontSpinner(customKey)                    // elige "Mi fuente"
             Toast.makeText(this, R.string.font_ok, Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             Toast.makeText(this, R.string.font_bad, Toast.LENGTH_LONG).show()

@@ -6,5 +6,9 @@
     <color name="card">#1A1A1C</color>
     <color name="ink">#F2F2F4</color>
     <color name="soft">#9A9BA1</color>
-    <color name="rule">#2C2C2F</color>
+    <color name="rule">#2E3036</color>
+    <!-- hoja de cuaderno -->
+    <color name="paper">#1B1A19</color>
+    <color name="margin_line">#6E3D44</color>
+    <color name="pen_ink">#E8ECF4</color>
 </resources>

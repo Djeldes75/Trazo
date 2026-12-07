@@ -36,12 +36,30 @@ y lo hace bien: escribes con el S Pen, se convierte a texto y lo ves con la fuen
 |---|---|
 | ✍️ **Lee tu letra** | Español, inglés y lituano, con el reconocimiento de Google (ML Kit), el mismo que usa Gboard |
 | 📴 **Sin internet** | Todo pasa en la tablet. Solo la primera vez descarga el idioma (unos 20 MB) |
-| 🔤 **Tu fuente** | 8 fuentes incluidas (normal, fina, estrecha, de libro, máquina de escribir, informal, cursiva y versalitas) o la tuya |
+| 🔤 **17 fuentes** | Las más usadas para apuntes, 6 de letra a mano, y además **la tuya** (`.ttf` / `.otf`) |
+| 📓 **Como un cuaderno** | El texto va sobre renglones con margen, y la tinta se hace más gruesa cuanto más aprietas el S Pen |
 | ⏱️ **Automático** | Convierte solo cuando dejas de escribir un momento (se puede apagar) |
 | 🖐️ **Ignora la palma** | Cuando usas el S Pen, los dedos y la palma no escriben |
 | 📝 **Editable** | Corrige con el teclado, copia o comparte el texto a cualquier app |
 | 💾 **Recuerda** | Guarda tu texto, la fuente, el tamaño y el idioma |
 | 🌙 **Claro y oscuro** | Sigue el tema de la tablet, con un diseño al estilo de One UI |
+
+## Fuentes incluidas
+
+Las fuentes famosas (Arial, Calibri, Times New Roman, Georgia, Comic Sans, Monotype Corsiva…) son de pago y
+no se pueden meter en una app. Trazo trae **sus gemelas libres**: se ven casi igual y ocupan el mismo ancho.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fonts-dark.png">
+  <img src="docs/fonts-light.png" alt="Las 17 fuentes de Trazo: para leer, letra a mano y para títulos" width="100%">
+</picture>
+</div>
+
+> [!NOTE]
+> ¿Las fuentes difíciles de leer ayudan a memorizar? Se probó con *Sans Forgetica* y varios estudios
+> no encontraron ninguna mejora. Para estudiar sirve más ponerte a prueba (taparte los apuntes y recordar).
+> Elige la fuente que te guste leer.
 
 ## Instalar en la tablet
 
@@ -67,8 +85,11 @@ Las versiones nuevas se instalan encima de la anterior **sin perder lo que escri
 app/src/main/
 ├── java/io/github/djeldes75/trazo/
 │   ├── MainActivity.kt   pantalla, idioma, fuentes, convertir, copiar y compartir
-│   └── InkView.kt        el recuadro para escribir: dibuja el trazo y guarda los puntos
-└── res/                  diseño, colores (claro y oscuro), textos e ícono
+│   ├── InkView.kt        el recuadro para escribir: tinta con presión y puntos para ML Kit
+│   └── LinedEditText.kt  el texto sobre renglones, como una hoja de cuaderno
+└── res/
+    ├── font/             las 15 fuentes incluidas (todas libres)
+    └── ...               diseño, colores (claro y oscuro), textos e ícono
 ```
 
 - **Kotlin** con vistas clásicas de Android y **Material 3**.
@@ -83,4 +104,5 @@ La app solo usa internet para descargar el modelo del idioma la primera vez.
 ## Licencia
 
 Código: [MIT](LICENSE) © 2026 Domi.
+Fuentes: licencias libres (SIL OFL, GUST y Bitstream Vera), ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 El reconocimiento de letra usa ML Kit de Google, sujeto a sus [términos](https://developers.google.com/ml-kit/terms).

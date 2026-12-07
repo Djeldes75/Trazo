@@ -13,4 +13,9 @@
     <style name="Trazo.Card" parent="">
         <item name="android:background">@drawable/card</item>
     </style>
+    <!-- hoja de papel: texto y recuadro para escribir -->
+    <style name="Trazo.Paper" parent="">
+        <item name="android:background">@drawable/paper</item>
+        <item name="android:elevation">1dp</item>
+    </style>
 </resources>
