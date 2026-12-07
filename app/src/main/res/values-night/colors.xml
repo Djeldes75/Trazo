@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#45B39A</color>
+    <color name="brand_soft">#173A32</color>
+    <color name="desk">#000000</color>
+    <color name="card">#1A1A1C</color>
+    <color name="ink">#F2F2F4</color>
+    <color name="soft">#9A9BA1</color>
+    <color name="rule">#2C2C2F</color>
+</resources>

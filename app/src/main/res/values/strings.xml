@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trazo</string>
+    <string name="subtitle">Escribe con el S Pen y pásalo a texto</string>
+    <string name="text_hint">Aquí aparece lo que escribes…</string>
+    <string name="pad_hint">Escribe aquí con el S Pen</string>
+    <string name="convert">Convertir</string>
+    <string name="undo">Deshacer</string>
+    <string name="clear">Borrar trazo</string>
+    <string name="copy">Copiar</string>
+    <string name="share">Compartir</string>
+    <string name="import_font">Mi fuente (.ttf)</string>
+    <string name="auto">Convertir solo al dejar de escribir</string>
+    <string name="language">Idioma</string>
+    <string name="font">Fuente</string>
+    <string name="size">Tamaño</string>
+    <string name="clear_text">Borrar todo el texto</string>
+    <string name="clear_text_q">¿Borrar todo el texto?</string>
+    <string name="yes_clear">Borrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="downloading">Descargando el idioma (unos 20 MB, solo esta vez)…</string>
+    <string name="ready">Listo para escribir</string>
+    <string name="need_internet">Hace falta internet una vez para descargar el idioma.</string>
+    <string name="recognizing">Leyendo tu letra…</string>
+    <string name="not_understood">No entendí ese trazo. Prueba otra vez.</string>
+    <string name="copied">Texto copiado</string>
+    <string name="font_ok">Fuente cargada</string>
+    <string name="font_bad">Ese archivo no es una fuente válida (.ttf u .otf).</string>
+    <string name="my_font">Mi fuente</string>
+</resources>
